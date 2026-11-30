@@ -62,7 +62,7 @@ export function MissingKeyPanel() {
         </li>
         <li>開発サーバーを起動し直す（Vercel の場合は再デプロイする）</li>
       </ol>
-      <p className="mt-3 text-sm text-muted">詳しい手順は README の「APIキーの準備」をご覧ください。</p>
+      <p className="mt-3 text-sm text-muted">詳しい手順は README の「準備：OpenWeatherMap の APIキー」をご覧ください。</p>
     </section>
   );
 }

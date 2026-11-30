@@ -1,6 +1,6 @@
 "use client";
 
-// 地点を選ぶ部品：都市名の検索と、「現在地を使う」ボタン。
+// 場所を選ぶ部品：地名の検索と、「現在地を使う」ボタン。
 
 import { useRef, useState, type FormEvent } from "react";
 import { ClientApiError, reverseGeocode, searchCities } from "@/lib/client-api";
@@ -24,12 +24,12 @@ type GeoState = { kind: "idle" } | { kind: "locating" } | { kind: "error"; messa
 
 const GEO_MESSAGES = {
   denied:
-    "位置情報の利用が許可されませんでした。都市名の検索はそのまま使えます。現在地を使う場合は、ブラウザのアドレスバー付近の設定から位置情報を許可してください。",
-  unavailable: "現在地を取得できませんでした。電波の良い場所で再度お試しいただくか、都市名で検索してください。",
-  timeout: "現在地の取得に時間がかかり、中断しました。もう一度お試しいただくか、都市名で検索してください。",
-  unsupported: "このブラウザでは位置情報を利用できません。都市名で検索してください。",
+    "位置情報の利用が許可されませんでした。地名の検索はそのまま使えます。現在地を使う場合は、ブラウザのアドレスバー付近の設定から位置情報を許可してください。",
+  unavailable: "現在地を取得できませんでした。電波の良い場所で再度お試しいただくか、地名で検索してください。",
+  timeout: "現在地の取得に時間がかかり、中断しました。もう一度お試しいただくか、地名で検索してください。",
+  unsupported: "このブラウザでは位置情報を利用できません。地名で検索してください。",
   insecure:
-    "位置情報は、安全な接続（https）または localhost でのみ利用できます。都市名で検索してください。",
+    "位置情報は、安全な接続（https）または localhost でのみ利用できます。地名で検索してください。",
 } as const;
 
 export function PlacePicker({ disabled, onSelect }: Props) {
@@ -118,9 +118,9 @@ export function PlacePicker({ disabled, onSelect }: Props) {
 
   return (
     <div className="space-y-4">
-      <form onSubmit={handleSubmit} noValidate role="search" aria-label="都市名で地点を検索">
+      <form onSubmit={handleSubmit} noValidate role="search" aria-label="地名で場所を検索">
         <label htmlFor="city" className="text-sm font-bold">
-          都市名で探す
+          地名で探す
         </label>
         <div className="mt-1.5 flex gap-2">
           <input
@@ -171,7 +171,7 @@ export function PlacePicker({ disabled, onSelect }: Props) {
         ) : null}
         {search.kind === "results" && search.candidates.length === 0 ? (
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
-            <p className="font-bold">「{search.query}」に当てはまる地点が見つかりませんでした。</p>
+            <p className="font-bold">「{search.query}」に当てはまる場所が見つかりませんでした。</p>
             <ul className="mt-1 list-disc pl-5 text-muted">
               <li>「福井市」→「福井」のように、短くして試す</li>
               <li>「Fukui」「Kanazawa」のように英字で試す</li>
@@ -182,7 +182,7 @@ export function PlacePicker({ disabled, onSelect }: Props) {
         {search.kind === "results" && search.candidates.length > 0 ? (
           <div>
             <p className="text-sm font-bold">
-              候補が{search.candidates.length}件見つかりました。地点を選んでください。
+              候補が{search.candidates.length}件見つかりました。場所を選んでください。
             </p>
             <ul className="mt-2 space-y-2">
               {search.candidates.map((c) => (

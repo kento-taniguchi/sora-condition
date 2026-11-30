@@ -16,7 +16,7 @@ export const ERROR_MESSAGES: Record<ClientErrorCode, FriendlyError> = {
   MISSING_KEY: {
     title: "天気データを使うための設定が必要です",
     description:
-      "サーバーに OpenWeatherMap の APIキーが設定されていません。管理者は README の「APIキーの準備」を見て、環境変数 OPENWEATHER_API_KEY を設定してください。",
+      "サーバーに OpenWeatherMap の APIキーが設定されていません。管理者は README の「準備：OpenWeatherMap の APIキー」を見て、環境変数 OPENWEATHER_API_KEY を設定してください。",
     retryable: false,
   },
   INVALID_KEY: {
@@ -37,7 +37,7 @@ export const ERROR_MESSAGES: Record<ClientErrorCode, FriendlyError> = {
   },
   BAD_REQUEST: {
     title: "入力内容を確認してください",
-    description: "検索の内容を読み取れませんでした。都市名を入力し直してください。",
+    description: "検索の内容を読み取れませんでした。地名を入力し直してください。",
     retryable: false,
   },
   UPSTREAM: {

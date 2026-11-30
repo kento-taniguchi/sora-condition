@@ -163,6 +163,23 @@ export function deviceUtcOffsetSeconds(now: Date = new Date()): number {
   return -now.getTimezoneOffset() * 60;
 }
 
+/** 予報の間隔（秒）。5 Day / 3 Hour Forecast API は3時間ごと */
+export const SLOT_SECONDS = 3 * 3600;
+
+/** 地点の現地時刻で「何時か」を小数で返す（例：15:30 → 15.5） */
+export function localHourOf(unixSeconds: number, timezoneOffset: number): number {
+  const d = toLocalClock(unixSeconds, timezoneOffset);
+  return d.getUTCHours() + d.getUTCMinutes() / 60;
+}
+
+/**
+ * 選べる予報だけを残す。
+ * 予報時刻から3時間（次の予報時刻）が過ぎたものは「過去の予報」として外す。
+ */
+export function selectableSlots(slots: ForecastSlot[], nowSeconds: number): ForecastSlot[] {
+  return slots.filter((s) => s.dt + SLOT_SECONDS > nowSeconds);
+}
+
 // ---------- 日付ごとのグループ化 ----------
 
 /**

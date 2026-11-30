@@ -8,59 +8,48 @@ import type { Place } from "@/lib/types";
 type Props = {
   favorites: FavoritePlace[];
   currentId: string;
-  disabled: boolean;
   onSelect: (place: Place) => void;
-  onRemove: (id: string) => void;
+  onRemove: (favorite: FavoritePlace) => void;
 };
 
-export function FavoritesBar({ favorites, currentId, disabled, onSelect, onRemove }: Props) {
+export function FavoritesBar({ favorites, currentId, onSelect, onRemove }: Props) {
+  if (favorites.length === 0) return null;
   return (
-    <section aria-labelledby="fav-title">
-      <h2 id="fav-title" className="text-sm font-bold">
-        お気に入り地点
-      </h2>
-      {favorites.length === 0 ? (
-        <p className="mt-1 text-xs text-muted">
-          まだありません。地点を表示して「☆ お気に入りに追加」を押すと、ここからすぐ選べます。
-        </p>
-      ) : (
-        <ul className="mt-2 flex flex-wrap gap-2">
-          {favorites.map((f) => {
-            const active = f.id === currentId;
-            return (
-              <li
-                key={f.id}
-                className={`flex items-center rounded-full border ${
-                  active ? "border-brand-600 bg-brand-700 text-white" : "border-brand-200 bg-white text-brand-800"
+    <div>
+      <p className="text-sm font-bold">お気に入りの場所</p>
+      <ul className="mt-1.5 flex flex-wrap gap-2">
+        {favorites.map((f) => {
+          const active = f.id === currentId;
+          return (
+            <li
+              key={f.id}
+              className={`flex items-center rounded-full border ${
+                active ? "border-brand-700 bg-brand-700 text-white" : "border-brand-200 bg-white text-brand-800"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => onSelect(f)}
+                aria-current={active ? "true" : undefined}
+                className="min-h-11 rounded-l-full py-1 pr-2 pl-4 text-left"
+              >
+                <span className="font-bold">{f.label}</span>
+                {f.label !== f.name ? <span className="ml-1 text-xs">（{f.name}）</span> : null}
+              </button>
+              <button
+                type="button"
+                onClick={() => onRemove(f)}
+                aria-label={`お気に入り「${f.label}」を削除`}
+                className={`grid size-11 place-items-center rounded-r-full text-lg ${
+                  active ? "hover:bg-brand-800" : "text-slate-600 hover:bg-brand-50"
                 }`}
               >
-                <button
-                  type="button"
-                  disabled={disabled}
-                  onClick={() => onSelect(f)}
-                  aria-current={active ? "true" : undefined}
-                  className="min-h-11 rounded-l-full py-1 pr-2 pl-4 font-bold"
-                >
-                  {f.name}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onRemove(f.id)}
-                  aria-label={`${f.name}をお気に入りから削除`}
-                  className={`grid size-11 place-items-center rounded-r-full text-lg ${
-                    active ? "hover:bg-brand-800" : "text-slate-600 hover:bg-brand-50"
-                  }`}
-                >
-                  ×
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      <p className="mt-2 text-xs text-muted">
-        お気に入りはこの端末のこのブラウザ内だけに保存されます（別の端末・ブラウザとは共有されません）。
-      </p>
-    </section>
+                ×
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "そらコンディション｜屋外活動のための天気予報",
+  title: "そら予定｜いつ出かける？ 何を持っていく？",
   description:
-    "日時と場所を選んで、気温・天気・湿度・降水確率・風の予報を確認できるアプリ。野球の練習や屋外活動の予定づくりに。",
+    "場所・やりたいこと・日時を選ぶと、予定する時間の天気を短い言葉と数値で確認できる天気予報アプリ。2つの時間帯の比較もできます。",
 };
 
 export const viewport: Viewport = {
@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className="h-full antialiased">
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full bg-gradient-to-b from-brand-50 to-white">{children}</body>
     </html>
   );
 }

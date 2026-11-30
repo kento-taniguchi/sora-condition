@@ -21,7 +21,7 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: #f0f8ff;
   color: var(--color-ink);
   font-family: var(--font-sans);
   line-height: 1.7;
