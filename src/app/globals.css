@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* アプリ全体の色と文字の設定。白をベースに、青・空色をアクセントに使う */
+@theme {
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui,
+    sans-serif;
+  --color-brand-50: #f0f8ff;
+  --color-brand-100: #dcefff;
+  --color-brand-200: #b6dcfb;
+  --color-brand-500: #2b8ad8;
+  --color-brand-600: #1673c0;
+  --color-brand-700: #0f5c9e;
+  --color-brand-800: #0d4a7f;
+  --color-ink: #1b2a3a;
+  --color-muted: #4f6273;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+}
+
+/* キーボード操作時に、どこを選んでいるかがはっきり見えるようにする */
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* 動きを減らす設定の利用者には、アニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
